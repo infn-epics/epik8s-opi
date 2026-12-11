@@ -2,7 +2,7 @@
 <display version="2.0.0">
   <name>SMA100A signal generator</name>
   <width>760</width>
-  <height>470</height>
+  <height>505</height>
   <background_color>
     <color red="237" green="242" blue="247" />
   </background_color>
@@ -200,7 +200,7 @@
     <x>20</x>
     <y>120</y>
     <width>720</width>
-    <height>150</height>
+    <height>180</height>
     <background_color>
       <color red="255" green="255" blue="255" />
     </background_color>
@@ -227,43 +227,27 @@
     </font>
     <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="label" version="2.0.0">
-    <name>Setpoint</name>
+  <widget type="action_button" version="2.0.0">
+    <name>FrequencyDown</name>
     <x>35</x>
-    <y>170</y>
-    <width>100</width>
-    <height>24</height>
-    <text>Setpoint</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="12.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textentry" version="2.0.0">
-    <name>Frequency</name>
-    <x>135</x>
     <y>164</y>
-    <width>260</width>
+    <width>70</width>
     <height>36</height>
-    <pv_name>$(P):$(R):Frequency</pv_name>
-    <background_color>
-      <color red="255" green="255" blue="255" />
-    </background_color>
-    <transparent>false</transparent>
+    <text>− step</text>
     <foreground_color>
       <color red="32" green="48" blue="66" />
     </foreground_color>
     <font>
-      <font family="Liberation Sans" size="17.0" style="REGULAR" />
+      <font family="Liberation Sans" size="18.0" style="BOLD" />
     </font>
-    <vertical_alignment>1</vertical_alignment>
-    <show_units>true</show_units>
-    <precision>2</precision>
-    <format>1</format>
-    <tooltip>New RF frequency in Hz; written on Enter. Enabled only with writes allowed in CW mode.</tooltip>
+    <actions>
+      <action type="write_pv">
+        <pv_name>$(P):$(R):FrequencyDown</pv_name>
+        <value>1</value>
+        <description>− step</description>
+      </action>
+    </actions>
+    <tooltip>Lower the RF frequency by one step (FrequencyStep, set in the IOC configuration, at most 5 kHz). Enabled only with writes allowed in CW mode.</tooltip>
     <rules>
       <rule name="Writable" prop_id="enabled" out_exp="false">
         <exp bool_exp="pv0 == 1">
@@ -275,6 +259,72 @@
         <pv_name>$(P):$(R):CanWrite</pv_name>
       </rule>
     </rules>
+  </widget>
+  <widget type="action_button" version="2.0.0">
+    <name>FrequencyUp</name>
+    <x>115</x>
+    <y>164</y>
+    <width>70</width>
+    <height>36</height>
+    <text>+ step</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="18.0" style="BOLD" />
+    </font>
+    <actions>
+      <action type="write_pv">
+        <pv_name>$(P):$(R):FrequencyUp</pv_name>
+        <value>1</value>
+        <description>+ step</description>
+      </action>
+    </actions>
+    <tooltip>Raise the RF frequency by one step (FrequencyStep, set in the IOC configuration, at most 5 kHz). Enabled only with writes allowed in CW mode.</tooltip>
+    <rules>
+      <rule name="Writable" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CanWrite</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Step</name>
+    <x>200</x>
+    <y>170</y>
+    <width>45</width>
+    <height>24</height>
+    <text>Step</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyStep</name>
+    <x>245</x>
+    <y>164</y>
+    <width>150</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):FrequencyStep</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>2</precision>
+    <format>1</format>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Readback</name>
@@ -310,9 +360,77 @@
     <format>1</format>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Mode</name>
+    <name>After − step</name>
     <x>35</x>
     <y>218</y>
+    <width>100</width>
+    <height>24</height>
+    <text>After − step</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyNextDown</name>
+    <x>135</x>
+    <y>212</y>
+    <width>210</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):FrequencyNextDown</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>2</precision>
+    <format>1</format>
+    <tooltip>The frequency this step would set now</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>After + step</name>
+    <x>415</x>
+    <y>218</y>
+    <width>100</width>
+    <height>24</height>
+    <text>After + step</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyNextUp</name>
+    <x>515</x>
+    <y>212</y>
+    <width>210</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):FrequencyNextUp</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>2</precision>
+    <format>1</format>
+    <tooltip>The frequency this step would set now</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Mode</name>
+    <x>35</x>
+    <y>262</y>
     <width>50</width>
     <height>24</height>
     <text>Mode</text>
@@ -327,7 +445,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>FrequencyMode</name>
     <x>85</x>
-    <y>214</y>
+    <y>258</y>
     <width>70</width>
     <height>26</height>
     <pv_name>$(P):$(R):FrequencyMode</pv_name>
@@ -342,7 +460,7 @@
   <widget type="label" version="2.0.0">
     <name>Offset</name>
     <x>170</x>
-    <y>218</y>
+    <y>262</y>
     <width>55</width>
     <height>24</height>
     <text>Offset</text>
@@ -357,7 +475,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>FrequencyOffset</name>
     <x>225</x>
-    <y>214</y>
+    <y>258</y>
     <width>150</width>
     <height>26</height>
     <pv_name>$(P):$(R):FrequencyOffset</pv_name>
@@ -375,7 +493,7 @@
   <widget type="label" version="2.0.0">
     <name>Range</name>
     <x>415</x>
-    <y>218</y>
+    <y>262</y>
     <width>55</width>
     <height>24</height>
     <text>Range</text>
@@ -390,7 +508,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>FrequencyMin</name>
     <x>470</x>
-    <y>214</y>
+    <y>258</y>
     <width>125</width>
     <height>26</height>
     <pv_name>$(P):$(R):FrequencyMin</pv_name>
@@ -408,7 +526,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>FrequencyMax</name>
     <x>600</x>
-    <y>214</y>
+    <y>258</y>
     <width>125</width>
     <height>26</height>
     <pv_name>$(P):$(R):FrequencyMax</pv_name>
@@ -426,7 +544,7 @@
   <widget type="rectangle" version="2.0.0">
     <name>OutputCard</name>
     <x>20</x>
-    <y>285</y>
+    <y>315</y>
     <width>720</width>
     <height>60</height>
     <background_color>
@@ -443,7 +561,7 @@
   <widget type="label" version="2.0.0">
     <name>RF level</name>
     <x>35</x>
-    <y>303</y>
+    <y>333</y>
     <width>90</width>
     <height>24</height>
     <text>RF level</text>
@@ -458,7 +576,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>Power</name>
     <x>125</x>
-    <y>300</y>
+    <y>330</y>
     <width>140</width>
     <height>30</height>
     <pv_name>$(P):$(R):Power</pv_name>
@@ -475,7 +593,7 @@
   <widget type="label" version="2.0.0">
     <name>RF output</name>
     <x>415</x>
-    <y>303</y>
+    <y>333</y>
     <width>90</width>
     <height>24</height>
     <text>RF output</text>
@@ -490,7 +608,7 @@
   <widget type="led" version="2.0.0">
     <name>RfOn</name>
     <x>505</x>
-    <y>306</y>
+    <y>336</y>
     <width>18</width>
     <height>18</height>
     <pv_name>$(P):$(R):RfOn</pv_name>
@@ -510,7 +628,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>RfOn</name>
     <x>530</x>
-    <y>300</y>
+    <y>330</y>
     <width>80</width>
     <height>30</height>
     <pv_name>$(P):$(R):RfOn</pv_name>
@@ -523,12 +641,12 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Last write</name>
+    <name>Last step</name>
     <x>24</x>
-    <y>362</y>
+    <y>392</y>
     <width>100</width>
     <height>24</height>
-    <text>Last write</text>
+    <text>Last step</text>
     <foreground_color>
       <color red="91" green="108" blue="124" />
     </foreground_color>
@@ -540,7 +658,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>CommandStatus</name>
     <x>130</x>
-    <y>357</y>
+    <y>387</y>
     <width>610</width>
     <height>30</height>
     <pv_name>$(P):$(R):CommandStatus</pv_name>
@@ -553,7 +671,7 @@
     <vertical_alignment>1</vertical_alignment>
     <rules>
       <rule name="Status color" prop_id="foreground_color" out_exp="false">
-        <exp bool_exp="pvStr0 == &quot;Frequency: confirmed&quot;">
+        <exp bool_exp="pvStr0.indexOf(&quot;confirmed&quot;) &gt;= 0">
           <value>
             <color red="32" green="151" blue="92" />
           </value>
@@ -570,7 +688,7 @@
   <widget type="label" version="2.0.0">
     <name>Error</name>
     <x>24</x>
-    <y>404</y>
+    <y>434</y>
     <width>100</width>
     <height>24</height>
     <text>Error</text>
@@ -585,7 +703,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>LastErrorLong</name>
     <x>130</x>
-    <y>395</y>
+    <y>425</y>
     <width>610</width>
     <height>42</height>
     <pv_name>$(P):$(R):LastErrorLong</pv_name>
@@ -601,7 +719,7 @@
   <widget type="label" version="2.0.0">
     <name>Serial</name>
     <x>24</x>
-    <y>442</y>
+    <y>474</y>
     <width>60</width>
     <height>24</height>
     <text>Serial</text>
@@ -616,7 +734,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>Serial</name>
     <x>80</x>
-    <y>440</y>
+    <y>472</y>
     <width>300</width>
     <height>22</height>
     <pv_name>$(P):$(R):Serial</pv_name>
