@@ -1,0 +1,631 @@
+<?xml version='1.0' encoding='utf-8'?>
+<display version="2.0.0">
+  <name>SMA100A signal generator</name>
+  <width>760</width>
+  <height>470</height>
+  <background_color>
+    <color red="237" green="242" blue="247" />
+  </background_color>
+  <widget type="rectangle" version="2.0.0">
+    <name>header</name>
+    <x>0</x>
+    <y>0</y>
+    <width>760</width>
+    <height>64</height>
+    <background_color>
+      <color red="24" green="43" blue="65" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>R&amp;S SMA100A signal generator</name>
+    <x>24</x>
+    <y>10</y>
+    <width>520</width>
+    <height>30</height>
+    <text>R&amp;S SMA100A signal generator</text>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="22.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>$(P):$(R)</name>
+    <x>26</x>
+    <y>40</y>
+    <width>400</width>
+    <height>18</height>
+    <text>$(P):$(R)</text>
+    <foreground_color>
+      <color red="185" green="205" blue="225" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Model</name>
+    <x>470</x>
+    <y>12</y>
+    <width>270</width>
+    <height>22</height>
+    <pv_name>$(P):$(R):Model</pv_name>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Firmware</name>
+    <x>470</x>
+    <y>36</y>
+    <width>270</width>
+    <height>20</height>
+    <pv_name>$(P):$(R):Firmware</pv_name>
+    <foreground_color>
+      <color red="185" green="205" blue="225" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Connection</name>
+    <x>24</x>
+    <y>83</y>
+    <width>90</width>
+    <height>24</height>
+    <text>Connection</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Connected</name>
+    <x>112</x>
+    <y>86</y>
+    <width>18</width>
+    <height>18</height>
+    <pv_name>$(P):$(R):Connected</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+    <on_color>
+      <color red="32" green="151" blue="92" />
+    </on_color>
+    <off_color>
+      <color red="200" green="51" blue="61" />
+    </off_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Connected</name>
+    <x>136</x>
+    <y>80</y>
+    <width>130</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):Connected</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Simulated</name>
+    <x>280</x>
+    <y>80</y>
+    <width>110</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):Simulated</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>WritesEnabled</name>
+    <x>400</x>
+    <y>80</y>
+    <width>160</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):WritesEnabled</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Age</name>
+    <x>600</x>
+    <y>83</y>
+    <width>40</width>
+    <height>24</height>
+    <text>Age</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>DataAge</name>
+    <x>640</x>
+    <y>80</y>
+    <width>100</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):DataAge</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>1</precision>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>FrequencyCard</name>
+    <x>20</x>
+    <y>120</y>
+    <width>720</width>
+    <height>150</height>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>RF frequency</name>
+    <x>35</x>
+    <y>130</y>
+    <width>300</width>
+    <height>28</height>
+    <text>RF frequency</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="17.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Setpoint</name>
+    <x>35</x>
+    <y>170</y>
+    <width>100</width>
+    <height>24</height>
+    <text>Setpoint</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="2.0.0">
+    <name>Frequency</name>
+    <x>135</x>
+    <y>164</y>
+    <width>260</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):Frequency</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="17.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>2</precision>
+    <format>1</format>
+    <tooltip>New RF frequency in Hz; written on Enter. Enabled only with writes allowed in CW mode.</tooltip>
+    <rules>
+      <rule name="Writable" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CanWrite</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Readback</name>
+    <x>415</x>
+    <y>170</y>
+    <width>90</width>
+    <height>24</height>
+    <text>Readback</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyRbv</name>
+    <x>500</x>
+    <y>164</y>
+    <width>225</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):FrequencyRbv</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="19.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>2</precision>
+    <format>1</format>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Mode</name>
+    <x>35</x>
+    <y>218</y>
+    <width>50</width>
+    <height>24</height>
+    <text>Mode</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyMode</name>
+    <x>85</x>
+    <y>214</y>
+    <width>70</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):FrequencyMode</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Offset</name>
+    <x>170</x>
+    <y>218</y>
+    <width>55</width>
+    <height>24</height>
+    <text>Offset</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyOffset</name>
+    <x>225</x>
+    <y>214</y>
+    <width>150</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):FrequencyOffset</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>2</precision>
+    <format>1</format>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Range</name>
+    <x>415</x>
+    <y>218</y>
+    <width>55</width>
+    <height>24</height>
+    <text>Range</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyMin</name>
+    <x>470</x>
+    <y>214</y>
+    <width>125</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):FrequencyMin</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>0</precision>
+    <format>1</format>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FrequencyMax</name>
+    <x>600</x>
+    <y>214</y>
+    <width>125</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):FrequencyMax</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>0</precision>
+    <format>1</format>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>OutputCard</name>
+    <x>20</x>
+    <y>285</y>
+    <width>720</width>
+    <height>60</height>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>RF level</name>
+    <x>35</x>
+    <y>303</y>
+    <width>90</width>
+    <height>24</height>
+    <text>RF level</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Power</name>
+    <x>125</x>
+    <y>300</y>
+    <width>140</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):Power</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="17.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <show_units>true</show_units>
+    <precision>2</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>RF output</name>
+    <x>415</x>
+    <y>303</y>
+    <width>90</width>
+    <height>24</height>
+    <text>RF output</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>RfOn</name>
+    <x>505</x>
+    <y>306</y>
+    <width>18</width>
+    <height>18</height>
+    <pv_name>$(P):$(R):RfOn</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+    <on_color>
+      <color red="227" green="159" blue="35" />
+    </on_color>
+    <off_color>
+      <color red="91" green="108" blue="124" />
+    </off_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>RfOn</name>
+    <x>530</x>
+    <y>300</y>
+    <width>80</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):RfOn</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="17.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Last write</name>
+    <x>24</x>
+    <y>362</y>
+    <width>100</width>
+    <height>24</height>
+    <text>Last write</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>CommandStatus</name>
+    <x>130</x>
+    <y>357</y>
+    <width>610</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):CommandStatus</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <rules>
+      <rule name="Status color" prop_id="foreground_color" out_exp="false">
+        <exp bool_exp="pvStr0 == &quot;Frequency: confirmed&quot;">
+          <value>
+            <color red="32" green="151" blue="92" />
+          </value>
+        </exp>
+        <exp bool_exp="pvStr0.indexOf(&quot;refused&quot;) &gt;= 0 || pvStr0.indexOf(&quot;rejected&quot;) &gt;= 0 || pvStr0.indexOf(&quot;unconfirmed&quot;) &gt;= 0">
+          <value>
+            <color red="200" green="51" blue="61" />
+          </value>
+        </exp>
+        <pv_name>$(P):$(R):CommandStatus</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Error</name>
+    <x>24</x>
+    <y>404</y>
+    <width>100</width>
+    <height>24</height>
+    <text>Error</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>LastErrorLong</name>
+    <x>130</x>
+    <y>395</y>
+    <width>610</width>
+    <height>42</height>
+    <pv_name>$(P):$(R):LastErrorLong</pv_name>
+    <foreground_color>
+      <color red="200" green="51" blue="61" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <format>6</format>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Serial</name>
+    <x>24</x>
+    <y>442</y>
+    <width>60</width>
+    <height>24</height>
+    <text>Serial</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Serial</name>
+    <x>80</x>
+    <y>440</y>
+    <width>300</width>
+    <height>22</height>
+    <pv_name>$(P):$(R):Serial</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+</display>
